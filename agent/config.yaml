@@ -1,0 +1,29 @@
+mode: gigsim
+profiles:
+  open:
+    provider: ollama
+    base_url_env: GIGBID_OLLAMA_URL
+    small: qwen3:4b
+    writer: qwen3:8b
+    critic: qwen3:8b
+  paid:
+    provider: disabled
+    small: null
+    writer: null
+    critic: null
+thresholds:
+  min_fit: 0.35
+  max_risk: 0.7
+  max_critic_revisions: 2
+budgets:
+  max_steps: 24
+  max_tokens: 10000
+  weekly_connects: 60
+  p95_job_seconds: 45
+  p95_proposal_seconds: 90
+  max_cost_usd: 0.02
+policy:
+  revision: '2026-11-02'
+  connect_unit_usd: 0.15
+  prohibit_off_platform: true
+  prohibit_free_work: true

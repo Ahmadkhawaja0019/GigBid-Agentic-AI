@@ -1,0 +1,27 @@
+[project]
+name = "gigbid"
+version = "0.1.0"
+description = "Evidence-grounded freelance copilot with human approval"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi==0.165.0", "uvicorn==0.38.0", "pydantic==2.14.4",
+  "langgraph==1.2.22", "mcp==2.3.0",
+  "httpx==0.28.1", "PyYAML==6.0.3", "cryptography==46.0.5",
+  "langgraph-checkpoint-postgres==3.0.4", "psycopg[binary,pool]==3.3.3",
+  "redis==5.2.1", "arq==0.27.0", "pypdf==6.5.0"
+]
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "pytest-asyncio==1.3.0", "ruff==0.15.1"]
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+[build-system]
+requires = ["setuptools>=70", "wheel"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["agent*", "apps*", "gigsim*", "mcp_servers*", "rag*", "worker*", "evals*"]
+namespaces = true
+[tool.ruff]
+line-length = 100
+target-version = "py311"

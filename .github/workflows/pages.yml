@@ -1,0 +1,36 @@
+name: Public synthetic demo and write-up
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - run: npm install --no-audit --no-fund
+        working-directory: apps/web
+      - run: python3 docs/build_writeup.py
+      - run: npm run build
+        working-directory: apps/web
+        env:
+          VITE_DEMO: '1'
+          VITE_BASE_PATH: /GigBid-Agentic-AI/
+      - run: mkdir -p apps/web/dist/write-up && cp docs/TECHNICAL_WRITEUP_DRAFT.md apps/web/dist/write-up/source.md && cp docs/REPORT.md apps/web/dist/write-up/report-source.md
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: {path: apps/web/dist}
+      - id: deployment
+        uses: actions/deploy-pages@v4

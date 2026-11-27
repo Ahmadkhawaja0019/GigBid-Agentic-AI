@@ -1,0 +1,9 @@
+# Architecture
+
+The API authenticates a tenant, then invokes the bid graph with one thread ID per tenant/persona/job. The graph's Scout reads a job via Marketplace MCP. Analyst, Risk and Matcher run in parallel through LangGraph `Send`; a reducer merges their separate structured reports. Decision either skips, watches or continues to Pricing, Writer, claim verifier, Critic, Compliance, an interrupt and Submit. The Critic has a maximum of two revisions. The conversation graph classifies a message, drafts a response, interrupts, then sends through Marketplace MCP only after approval.
+
+Only the Marketplace MCP wraps the marketplace port. GigSim and a guarded Upwork adapter implement the same method surface. The Upwork adapter currently refuses calls until OAuth and official tool mapping are configured. A failed MCP call surfaces a 503 in the API. Postgres checkpoints are selected when `GIGBID_DATABASE_URL` is present; memory checkpoints support fast isolated tests. The SQLite simulator writes drafts, messages and Connects changes with a tenant/kind/idempotency-key uniqueness constraint and a transactional balance update.
+
+State contains the current job, analyses, draft and approval. `events` is an execution summary, not a complete distributed trace. Long-term style and outcome memory lives in a tenant-scoped SQLite table and only updates through `promote_style` and `promote_outcome`. Repeated edits (three) or five observed outcomes are required. Deleting an item in Settings removes it.
+
+The React UI polls graph state during a queued run. An SSE endpoint exposes recorded events; a live event subscription in the UI is still outstanding. The API enqueues production runs in Redis/ARQ, and the worker shares Postgres checkpoints with the API. This code path has not yet been run against a Docker host.

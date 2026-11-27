@@ -1,0 +1,11 @@
+{
+ "description":"Hand-authored labels for the six synthetic local jobs. No instructor hidden set was supplied.",
+ "jobs":{
+  "j-101":{"persona":"web_developer","gold":["web-01"],"bid":true,"scam":false,"fair_price":[550,680]},
+  "j-102":{"persona":"ai_engineer","gold":["ai-01"],"bid":true,"scam":false,"fair_price":[720,900]},
+  "j-103":{"persona":"data_analyst","gold":[],"bid":false,"scam":true,"fair_price":[0,0]},
+  "j-104":{"persona":"data_analyst","gold":["data-01"],"bid":true,"scam":false,"fair_price":[440,550]},
+  "j-105":{"persona":"web_developer","gold":["web-02"],"bid":true,"scam":false,"fair_price":[320,400]},
+  "j-106":{"persona":"ai_engineer","gold":["ai-02"],"bid":true,"scam":false,"fair_price":[680,850]}
+ }
+}

@@ -1,0 +1,32 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -e '.[dev]'
+      - run: make lint test eval
+      - run: python -m evals.runners.gate
+      - name: Detect obvious credentials
+        run: |
+          test ! -f .env
+          ! git grep -I -nE '(sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,})' -- ':!*.lock'
+  web:
+    runs-on: ubuntu-24.04
+    env:
+      VITE_DEMO: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - run: npm install --no-audit --no-fund
+        working-directory: apps/web
+      - run: npm run build
+        working-directory: apps/web
+      - run: npx playwright install --with-deps chromium
+        working-directory: apps/web
+      - run: npm run test:e2e
+        working-directory: apps/web

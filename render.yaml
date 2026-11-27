@@ -1,0 +1,45 @@
+# Free preview deployment. Render Free services sleep on idle; SQLite simulator
+# state is ephemeral. The Postgres graph checkpoints remain for the free DB's
+# lifetime. Do not present this as a production reliability guarantee.
+services:
+  - type: web
+    name: gigbid-api-preview
+    runtime: docker
+    plan: free
+    dockerfilePath: infra/docker/Dockerfile.python
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: GIGBID_MODE
+        value: gigsim
+      - key: GIGBID_INPROCESS
+        value: '1'
+      - key: GIGBID_WEB_ORIGIN
+        value: https://Ahmadkhawaja0019.github.io
+      - key: GIGBID_STATE_DIR
+        value: /tmp/gigbid-state
+      - key: GIGBID_SIM_DB
+        value: /tmp/gigsim.sqlite
+      - key: GIGBID_DATABASE_URL
+        fromDatabase:
+          name: gigbid-checkpoints-preview
+          property: connectionString
+      - key: GIGBID_REVIEWER_USER
+        sync: false
+      - key: GIGBID_REVIEWER_PASSWORD
+        sync: false
+  - type: web
+    name: gigbid-portfolio-mcp-preview
+    runtime: docker
+    plan: free
+    dockerfilePath: infra/docker/Dockerfile.python
+    dockerContext: .
+    dockerCommand: python -m mcp_servers.portfolio.server
+    envVars:
+      - key: PORT
+        value: '8022'
+databases:
+  - name: gigbid-checkpoints-preview
+    plan: free
+    databaseName: gigbid
+    user: gigbid

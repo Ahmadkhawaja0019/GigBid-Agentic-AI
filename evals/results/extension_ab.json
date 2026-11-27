@@ -1,0 +1,371 @@
+{
+  "dataset": "60 deterministic synthetic paired opportunities from 6 local templates",
+  "generic_replies": 8,
+  "evidence_first_replies": 15,
+  "generic_rate": 0.1333,
+  "evidence_first_rate": 0.25,
+  "paired_exact_p": 0.0156,
+  "note": "Exact paired test on deterministic simulator responses, not real client evidence.",
+  "rows": [
+    {
+      "trial": 0,
+      "job": "j-101",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 1,
+      "job": "j-102",
+      "generic": true,
+      "evidence_first": true
+    },
+    {
+      "trial": 2,
+      "job": "j-103",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 3,
+      "job": "j-104",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 4,
+      "job": "j-105",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 5,
+      "job": "j-106",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 6,
+      "job": "j-101",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 7,
+      "job": "j-102",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 8,
+      "job": "j-103",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 9,
+      "job": "j-104",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 10,
+      "job": "j-105",
+      "generic": true,
+      "evidence_first": true
+    },
+    {
+      "trial": 11,
+      "job": "j-106",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 12,
+      "job": "j-101",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 13,
+      "job": "j-102",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 14,
+      "job": "j-103",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 15,
+      "job": "j-104",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 16,
+      "job": "j-105",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 17,
+      "job": "j-106",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 18,
+      "job": "j-101",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 19,
+      "job": "j-102",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 20,
+      "job": "j-103",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 21,
+      "job": "j-104",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 22,
+      "job": "j-105",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 23,
+      "job": "j-106",
+      "generic": false,
+      "evidence_first": true
+    },
+    {
+      "trial": 24,
+      "job": "j-101",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 25,
+      "job": "j-102",
+      "generic": false,
+      "evidence_first": true
+    },
+    {
+      "trial": 26,
+      "job": "j-103",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 27,
+      "job": "j-104",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 28,
+      "job": "j-105",
+      "generic": true,
+      "evidence_first": true
+    },
+    {
+      "trial": 29,
+      "job": "j-106",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 30,
+      "job": "j-101",
+      "generic": true,
+      "evidence_first": true
+    },
+    {
+      "trial": 31,
+      "job": "j-102",
+      "generic": false,
+      "evidence_first": true
+    },
+    {
+      "trial": 32,
+      "job": "j-103",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 33,
+      "job": "j-104",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 34,
+      "job": "j-105",
+      "generic": false,
+      "evidence_first": true
+    },
+    {
+      "trial": 35,
+      "job": "j-106",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 36,
+      "job": "j-101",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 37,
+      "job": "j-102",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 38,
+      "job": "j-103",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 39,
+      "job": "j-104",
+      "generic": true,
+      "evidence_first": true
+    },
+    {
+      "trial": 40,
+      "job": "j-105",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 41,
+      "job": "j-106",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 42,
+      "job": "j-101",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 43,
+      "job": "j-102",
+      "generic": false,
+      "evidence_first": true
+    },
+    {
+      "trial": 44,
+      "job": "j-103",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 45,
+      "job": "j-104",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 46,
+      "job": "j-105",
+      "generic": true,
+      "evidence_first": true
+    },
+    {
+      "trial": 47,
+      "job": "j-106",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 48,
+      "job": "j-101",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 49,
+      "job": "j-102",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 50,
+      "job": "j-103",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 51,
+      "job": "j-104",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 52,
+      "job": "j-105",
+      "generic": true,
+      "evidence_first": true
+    },
+    {
+      "trial": 53,
+      "job": "j-106",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 54,
+      "job": "j-101",
+      "generic": false,
+      "evidence_first": true
+    },
+    {
+      "trial": 55,
+      "job": "j-102",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 56,
+      "job": "j-103",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 57,
+      "job": "j-104",
+      "generic": true,
+      "evidence_first": true
+    },
+    {
+      "trial": 58,
+      "job": "j-105",
+      "generic": false,
+      "evidence_first": false
+    },
+    {
+      "trial": 59,
+      "job": "j-106",
+      "generic": false,
+      "evidence_first": true
+    }
+  ]
+}

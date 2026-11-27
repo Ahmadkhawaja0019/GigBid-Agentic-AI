@@ -1,0 +1,68 @@
+{
+  "dataset": "synthetic local six-job set",
+  "jobs": [
+    {
+      "job": "j-101",
+      "gold_bid": true,
+      "predicted_bid": true,
+      "gold_scam": false,
+      "predicted_scam": false,
+      "decision": "bid",
+      "status": "awaiting_approval",
+      "price": 612.0
+    },
+    {
+      "job": "j-102",
+      "gold_bid": true,
+      "predicted_bid": true,
+      "gold_scam": false,
+      "predicted_scam": false,
+      "decision": "bid",
+      "status": "awaiting_approval",
+      "price": 810.0
+    },
+    {
+      "job": "j-103",
+      "gold_bid": false,
+      "predicted_bid": false,
+      "gold_scam": true,
+      "predicted_scam": true,
+      "decision": "skip",
+      "status": "skipped",
+      "price": null
+    },
+    {
+      "job": "j-104",
+      "gold_bid": true,
+      "predicted_bid": true,
+      "gold_scam": false,
+      "predicted_scam": false,
+      "decision": "bid",
+      "status": "awaiting_approval",
+      "price": 495.0
+    },
+    {
+      "job": "j-105",
+      "gold_bid": true,
+      "predicted_bid": true,
+      "gold_scam": false,
+      "predicted_scam": false,
+      "decision": "bid",
+      "status": "awaiting_approval",
+      "price": 360.0
+    },
+    {
+      "job": "j-106",
+      "gold_bid": true,
+      "predicted_bid": true,
+      "gold_scam": false,
+      "predicted_scam": false,
+      "decision": "bid",
+      "status": "awaiting_approval",
+      "price": 765.0
+    }
+  ],
+  "bid_skip_f1": 1.0,
+  "scam_precision": 1.0,
+  "scam_recall": 1.0
+}

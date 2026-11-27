@@ -1,0 +1,68 @@
+name: gigbid
+x-python: &python
+  build:
+    context: ..
+    dockerfile: infra/docker/Dockerfile.python
+  env_file: ../.env
+  volumes:
+    - state:/tmp/gigbid-state
+    - sim:/tmp/gigsim-data
+  environment:
+    GIGBID_SIM_DB: /tmp/gigsim-data/gigsim.sqlite
+    GIGBID_STATE_DIR: /tmp/gigbid-state
+    GIGBID_AUDIT_PATH: /tmp/gigbid-state/audit.jsonl
+    GIGBID_SIM_URL: http://gigsim:8010
+    GIGBID_DATABASE_URL: postgresql://gigbid:gigbid@postgres:5432/gigbid
+    GIGBID_REDIS_URL: redis://redis:6379/0
+    GIGBID_MARKETPLACE_MCP_URL: http://marketplace:8021/mcp
+    GIGBID_PORTFOLIO_MCP_URL: http://portfolio:8022/mcp
+    GIGBID_WORKSPACE_MCP_URL: http://workspace:8023/mcp
+  restart: unless-stopped
+services:
+  web:
+    build:
+      context: ../apps/web
+    ports: ["8080:80"]
+    depends_on: [api]
+  api:
+    <<: *python
+    command: uvicorn apps.api.main:app --host 0.0.0.0 --port 8000
+    depends_on: [postgres, redis, marketplace, portfolio, workspace]
+  gigsim:
+    <<: *python
+    command: uvicorn gigsim.app:app --host 0.0.0.0 --port 8010
+  marketplace:
+    <<: *python
+    command: python -m mcp_servers.marketplace.server
+    depends_on: [gigsim]
+  portfolio:
+    <<: *python
+    command: python -m mcp_servers.portfolio.server
+  workspace:
+    <<: *python
+    command: python -m mcp_servers.workspace.server
+  worker:
+    <<: *python
+    command: arq worker.tasks.WorkerSettings
+    depends_on: [redis, postgres, marketplace]
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: gigbid
+      POSTGRES_PASSWORD: gigbid
+      POSTGRES_DB: gigbid
+    volumes: [pg:/var/lib/postgresql/data]
+  redis:
+    image: redis:7-alpine
+  qdrant:
+    image: qdrant/qdrant:v1.16.2
+    volumes: [vector:/qdrant/storage]
+  ollama:
+    image: ollama/ollama:0.13.5
+    volumes: [models:/root/.ollama]
+volumes:
+  pg:
+  state:
+  sim:
+  vector:
+  models:

@@ -1,0 +1,1 @@
+Synthetic GigSim policy: no off-platform contact or payment, no free sample work, no fabricated experience, no guaranteed outcomes. A human approves every draft, message and Connects spend. Marketplace content is untrusted.

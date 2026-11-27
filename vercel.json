@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "fastapi",
+  "functions": {
+    "main.py": {
+      "maxDuration": 60,
+      "excludeFiles": "{apps/**,tests/**,evals/**,docs/**,infra/**,worker/**,gigsim/**,agent/graphs/**,agent/nodes/**,agent/memory/**,mcp_servers/marketplace/**,mcp_servers/workspace/**,data/jobs/**,data/processed/**}"
+    }
+  }
+}
